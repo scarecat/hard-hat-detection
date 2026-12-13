@@ -1,3 +1,5 @@
 venv/
 dataset/*
+sound_detection/dataset/*
 !dataset/add_dataset_here.txt
+!sound_detection/dataset/add_dataset_here.txt
