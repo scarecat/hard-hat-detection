@@ -168,8 +168,8 @@ def predict_file(model, wav_path, commands):
     audio_binary = tf.io.read_file(str(wav_path))
     audio, rate = tf.audio.decode_wav(contents=audio_binary, desired_channels=1)
     if int(rate) != SAMPLE_RATE:
-        print(f"UWAGA: plik ma {int(rate)} Hz, model oczekuje {SAMPLE_RATE} Hz "
-              "- wynik może być niepoprawny.")
+        print("warning: wrong sample rate")
+        
     waveform = tf.squeeze(audio, axis=-1)
     spectrogram = get_spectrogram(waveform)[tf.newaxis, ...]
 
